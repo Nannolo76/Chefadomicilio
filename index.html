@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chef a Domicilio — Esperienze Gastronomiche Sartoriali | Private Dining Esclusivo</title>
+  <meta name="description" content="Progettiamo eventi culinari privati ed esclusivi. L'alta cucina stellata, nell'intimità della tua dimora. Chef a domicilio, private dining, menu degustazione su misura.">
+  <meta name="keywords" content="chef a domicilio, private dining, menu degustazione, cucina stellata, esperienze gastronomiche, chef privato">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Chef a Domicilio — Esperienze Gastronomiche Sartoriali">
+  <meta property="og:description" content="L'alta cucina stellata, nell'intimità della tua dimora. Progettiamo eventi culinari privati ed esclusivi.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Cormorant Garamond (Serif) + Inter (Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'serif': ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            'sans': ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            'oro': {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              200: '#fde68a',
+              300: '#fcd34d',
+              400: '#d4a843',
+              500: '#b8923a',
+              600: '#92742e',
+              700: '#6d5622',
+              800: '#4a3b17',
+              900: '#2a210d',
+            },
+            'fondo': {
+              950: '#0a0a0f',
+              900: '#0f0f17',
+              800: '#18181f',
+              700: '#1e1e28',
+            },
+          },
+          letterSpacing: {
+            'ultra-wide': '0.35em',
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    /* ========================================
+       CUSTOM STYLES & ANIMATIONS
+       ======================================== */
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #0a0a0f;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* === Scroll Reveal Animations === */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.30s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+
+    /* === Hero Parallax & Grain === */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('img/hero-bg.png');
+      background-size: cover;
+      background-position: center 30%;
+      filter: brightness(0.35) saturate(0.7);
+      transform: scale(1.08);
+      transition: transform 12s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .hero-section:hover .hero-bg {
+      transform: scale(1.0);
+    }
+
+    /* Grain Texture Overlay */
+    .grain-overlay::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Gold Gradient Line Divider */
+    .gold-line {
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(212, 168, 67, 0.0) 10%,
+        rgba(212, 168, 67, 0.6) 50%,
+        rgba(212, 168, 67, 0.0) 90%,
+        transparent 100%
+      );
+    }
+
+    /* === Card Hover Effects === */
+    .experience-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(212, 168, 67, 0.08);
+      transition: border-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .experience-card:hover {
+      border-color: rgba(212, 168, 67, 0.25);
+      box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.7),
+                  0 0 40px -8px rgba(212, 168, 67, 0.08);
+      transform: translateY(-6px);
+    }
+
+    .experience-card .card-image {
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .experience-card:hover .card-image {
+      transform: scale(1.08);
+    }
+
+    /* === CTA Button Glow === */
+    .cta-primary {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cta-primary::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(135deg, #d4a843, #b8923a, #d4a843);
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: blur(12px);
+    }
+
+    .cta-primary:hover::before {
+      opacity: 0.5;
+    }
+
+    .cta-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(212, 168, 67, 0.25);
+    }
+
+    .cta-primary:active {
+      transform: scale(0.97);
+    }
+
+    /* === Form Input Styles === */
+    .form-input {
+      background-color: #09090b; /* bg-zinc-950 */
+      border: 1px solid rgba(63, 63, 70, 0.3); /* border-zinc-800/30 */
+      border-radius: 6px;
+      color: #f4f4f5;
+      padding: 0.85rem 1rem;
+      width: 100%;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-input:focus {
+      border-color: #d4a843; /* Amber-400/oro-400 */
+      box-shadow: 0 0 10px rgba(212, 168, 67, 0.15);
+      outline: none;
+    }
+
+    .form-input::placeholder {
+      color: #71717a; /* Zinc-500 */
+      font-weight: 300;
+    }
+
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* Form Label */
+    .form-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(212, 168, 67, 0.7); /* gold opaco */
+      margin-bottom: 0.5rem;
+      display: block;
+      font-weight: 600;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Radio button custom styling */
+    .menu-radio-input:checked + .menu-radio-label {
+      border-color: #d4a843;
+      background-color: rgba(212, 168, 67, 0.05);
+    }
+
+    .menu-radio-input:checked + .menu-radio-label .menu-radio-tag {
+      color: #d4a843;
+    }
+
+    .menu-radio-input:checked + .menu-radio-label .menu-radio-title {
+      color: #ffffff;
+    }
+
+    /* === Step Counter === */
+    .step-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 4.5vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1;
+      background: linear-gradient(180deg, rgba(212, 168, 67, 0.25) 0%, rgba(212, 168, 67, 0.04) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* === Process Card (Come Funziona) === */
+    .process-card {
+      position: relative;
+      background: rgba(24, 24, 31, 0.45);
+      border: 1px solid rgba(212, 168, 67, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 2.5rem 2rem 2.2rem;
+      transition: border-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .process-card:hover {
+      border-color: rgba(212, 168, 67, 0.18);
+      background: rgba(28, 28, 38, 0.6);
+      box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.6),
+                  0 0 50px -10px rgba(212, 168, 67, 0.06),
+                  inset 0 1px 0 0 rgba(212, 168, 67, 0.05);
+      transform: translateY(-4px);
+    }
+
+    .process-card:hover .step-number {
+      background: linear-gradient(180deg, rgba(212, 168, 67, 0.7) 0%, rgba(212, 168, 67, 0.15) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .process-card .step-icon {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .process-card:hover .step-icon {
+      transform: translateY(-3px);
+      color: rgba(212, 168, 67, 0.9);
+    }
+
+    /* === Timeline Connector === */
+    .timeline-container {
+      position: relative;
+    }
+
+    /* Horizontal timeline line (desktop) */
+    .timeline-line-h {
+      position: absolute;
+      top: 0;
+      left: calc(16.666% + 1rem);
+      right: calc(16.666% + 1rem);
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        rgba(212, 168, 67, 0.0) 0%,
+        rgba(212, 168, 67, 0.2) 15%,
+        rgba(212, 168, 67, 0.2) 85%,
+        rgba(212, 168, 67, 0.0) 100%
+      );
+    }
+
+    /* Timeline dot */
+    .timeline-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(212, 168, 67, 0.35);
+      border: 1px solid rgba(212, 168, 67, 0.2);
+      position: relative;
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .timeline-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 168, 67, 0.15) 0%, transparent 70%);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0;
+    }
+
+    .process-card:hover .timeline-dot {
+      background: rgba(212, 168, 67, 0.7);
+      border-color: rgba(212, 168, 67, 0.5);
+      box-shadow: 0 0 12px rgba(212, 168, 67, 0.3);
+    }
+
+    .process-card:hover .timeline-dot::after {
+      opacity: 1;
+    }
+
+    /* Vertical timeline for mobile */
+    .timeline-line-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 3px;
+      width: 1px;
+      background: linear-gradient(
+        180deg,
+        rgba(212, 168, 67, 0.0) 0%,
+        rgba(212, 168, 67, 0.15) 10%,
+        rgba(212, 168, 67, 0.15) 90%,
+        rgba(212, 168, 67, 0.0) 100%
+      );
+    }
+
+    /* === Navbar === */
+    .navbar {
+      transition: background-color 0.4s ease, backdrop-filter 0.4s ease;
+    }
+
+    .navbar.scrolled {
+      background-color: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(212, 168, 67, 0.06);
+    }
+
+    /* === Reduced Motion === */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .hero-bg {
+        transition: none;
+        transform: scale(1);
+      }
+      .experience-card,
+      .experience-card .card-image,
+      .cta-primary,
+      .process-card,
+      .process-card .step-number,
+      .process-card .step-icon,
+      .timeline-dot {
+        transition: none;
+      }
+      .experience-card:hover,
+      .process-card:hover {
+        transform: none;
+      }
+      .experience-card:hover .card-image {
+        transform: none;
+      }
+      .process-card:hover .step-icon {
+        transform: none;
+      }
+    }
+
+    /* === Scrollbar === */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0a0f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 168, 67, 0.2);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 168, 67, 0.4);
+    }
+
+    /* === Selection === */
+    ::selection {
+      background: rgba(212, 168, 67, 0.3);
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+
+  <!-- ============================================
+       NAVIGATION
+       ============================================ -->
+  <nav id="navbar" class="navbar fixed top-0 left-0 right-0 z-50 px-6 py-5 md:px-12 lg:px-20">
+    <div class="flex items-center justify-between max-w-7xl mx-auto">
+      <a href="#" class="flex items-center gap-3 group" aria-label="Torna alla home">
+        <!-- Monogram Logo -->
+        <span class="font-serif text-2xl tracking-wide text-oro-400 font-semibold transition-colors duration-300 group-hover:text-oro-300">CD</span>
+        <span class="hidden sm:block text-[0.6rem] tracking-ultra-wide uppercase text-zinc-500 font-sans font-medium">Chef a Domicilio</span>
+      </a>
+      <a href="#co-progettazione" class="hidden md:inline-flex items-center gap-2 text-[0.7rem] tracking-ultra-wide uppercase font-sans font-medium text-zinc-400 hover:text-oro-400 transition-colors duration-300 border border-zinc-800 hover:border-oro-400/30 px-5 py-2.5" style="border-radius: 1px;">
+        Prenota
+      </a>
+    </div>
+  </nav>
+
+
+  <!-- ============================================
+       SEZIONE 1: HERO
+       ============================================ -->
+  <section id="hero" class="hero-section grain-overlay relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background Image -->
+    <div class="hero-bg" aria-hidden="true"></div>
+
+    <!-- Dark overlay gradient -->
+    <div class="absolute inset-0 bg-gradient-to-t from-fondo-950 via-fondo-950/60 to-fondo-950/30 z-[1]" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-fondo-950/70 via-transparent to-fondo-950/70 z-[1]" aria-hidden="true"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 px-6 md:px-12 max-w-4xl text-center">
+      <!-- Sopra-titolo -->
+      <p class="reveal text-[0.65rem] md:text-[0.7rem] tracking-ultra-wide uppercase text-oro-400/70 font-sans font-medium mb-8 md:mb-10">
+        Esperienze Gastronomiche Sartoriali
+      </p>
+
+      <!-- Decorative Gold Line -->
+      <div class="reveal reveal-delay-1 gold-line w-16 mx-auto mb-8 md:mb-10" aria-hidden="true"></div>
+
+      <!-- Titolo Principale -->
+      <h1 class="reveal reveal-delay-1 font-serif text-[clamp(2.2rem,5.5vw,4.5rem)] leading-[1.08] font-light text-zinc-50 mb-8 md:mb-10">
+        L'Alta Cucina Stellata,<br class="hidden sm:block">
+        <span class="italic text-oro-400/90">nell'intimità</span> della tua dimora.
+      </h1>
+
+      <!-- Sottotitolo -->
+      <p class="reveal reveal-delay-2 font-sans text-[0.92rem] md:text-[1.05rem] leading-relaxed text-zinc-400 font-light max-w-2xl mx-auto mb-12 md:mb-14">
+        Progettiamo eventi culinari privati ed esclusivi, trasformando la tua cucina nel palcoscenico di un'esperienza sensoriale indimenticabile.
+      </p>
+
+      <!-- CTA -->
+      <div class="reveal reveal-delay-3">
+        <a href="#co-progettazione" id="cta-hero" class="cta-primary inline-flex items-center gap-3 px-8 py-4 bg-oro-400 text-fondo-950 font-sans text-[0.72rem] tracking-ultra-wide uppercase font-semibold" style="border-radius: 1px;">
+          Co-progetta la tua serata
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3 opacity-40">
+      <span class="text-[0.55rem] tracking-ultra-wide uppercase text-zinc-500 font-sans">Scopri</span>
+      <div class="w-px h-10 bg-gradient-to-b from-oro-400/30 to-transparent animate-pulse"></div>
+    </div>
+  </section>
+
+
+  <!-- ============================================
+       SEZIONE 2: COME FUNZIONA (Il Processo)
+       ============================================ -->
+  <section id="come-funziona" class="relative py-28 md:py-44 px-6 md:px-12 lg:px-20 overflow-hidden">
+    <!-- Section decorative line -->
+    <div class="gold-line w-full max-w-7xl mx-auto mb-20 md:mb-28" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header — Centered Editorial -->
+      <div class="reveal mb-20 md:mb-32 text-center max-w-2xl mx-auto">
+        <p class="text-[0.62rem] tracking-ultra-wide uppercase text-oro-400/50 font-sans font-medium mb-6">Il Processo</p>
+        <div class="gold-line w-12 mx-auto mb-8" aria-hidden="true"></div>
+        <h2 class="font-serif text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.08] font-light text-zinc-100 mb-7">
+          Tre passaggi verso<br><span class="italic text-oro-400/80">la perfezione</span>.
+        </h2>
+        <p class="font-sans text-[0.92rem] text-zinc-500 font-light leading-relaxed max-w-lg mx-auto">
+          Un percorso guidato, discreto e personalizzato per creare la serata che hai sempre immaginato.
+        </p>
+      </div>
+
+      <!-- ===== DESKTOP LAYOUT (md+): Horizontal Timeline + Cards ===== -->
+      <div class="hidden md:block">
+        <!-- Timeline Connector -->
+        <div class="timeline-container">
+          <!-- Horizontal gold line connecting the 3 dots -->
+          <div class="timeline-line-h" aria-hidden="true"></div>
+
+          <!-- Dots + Cards Grid -->
+          <div class="grid grid-cols-3 gap-8 lg:gap-10">
+
+            <!-- Card 01 -->
+            <article class="reveal reveal-delay-1 flex flex-col items-center">
+              <!-- Dot -->
+              <div class="flex items-center justify-center mb-10">
+                <div class="timeline-dot" aria-hidden="true"></div>
+              </div>
+              <!-- Card -->
+              <div class="process-card w-full text-center" style="border-radius: 2px;">
+                <div class="mb-5">
+                  <span class="step-number" aria-hidden="true">01</span>
+                </div>
+                <div class="flex justify-center mb-5">
+                  <svg class="step-icon w-6 h-6 text-oro-400/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                  </svg>
+                </div>
+                <h3 class="font-sans text-[0.88rem] font-semibold text-zinc-100 tracking-wide mb-3">Scegli l'Ispirazione</h3>
+                <p class="font-sans text-[0.8rem] text-zinc-500 font-light leading-relaxed">
+                  Seleziona una delle nostre esperienze gastronomiche di base o lasciati ispirare dalle materie prime d'eccellenza e dalle stagioni.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 02 -->
+            <article class="reveal reveal-delay-2 flex flex-col items-center">
+              <!-- Dot -->
+              <div class="flex items-center justify-center mb-10">
+                <div class="timeline-dot" aria-hidden="true"></div>
+              </div>
+              <!-- Card -->
+              <div class="process-card w-full text-center" style="border-radius: 2px;">
+                <div class="mb-5">
+                  <span class="step-number" aria-hidden="true">02</span>
+                </div>
+                <div class="flex justify-center mb-5">
+                  <svg class="step-icon w-6 h-6 text-oro-400/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/>
+                  </svg>
+                </div>
+                <h3 class="font-sans text-[0.88rem] font-semibold text-zinc-100 tracking-wide mb-3">Co-progetta con lo Chef</h3>
+                <p class="font-sans text-[0.8rem] text-zinc-500 font-light leading-relaxed">
+                  Definisci ogni singolo dettaglio del menu, dalle intolleranze ai desideri più sofisticati, in un colloquio privato e dedicato.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 03 -->
+            <article class="reveal reveal-delay-3 flex flex-col items-center">
+              <!-- Dot -->
+              <div class="flex items-center justify-center mb-10">
+                <div class="timeline-dot" aria-hidden="true"></div>
+              </div>
+              <!-- Card -->
+              <div class="process-card w-full text-center" style="border-radius: 2px;">
+                <div class="mb-5">
+                  <span class="step-number" aria-hidden="true">03</span>
+                </div>
+                <div class="flex justify-center mb-5">
+                  <svg class="step-icon w-6 h-6 text-oro-400/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 22h8"/><path d="M12 18v4"/><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/>
+                  </svg>
+                </div>
+                <h3 class="font-sans text-[0.88rem] font-semibold text-zinc-100 tracking-wide mb-3">Goditi la Serata</h3>
+                <p class="font-sans text-[0.8rem] text-zinc-500 font-light leading-relaxed">
+                  Nessun pensiero, solo l'eccellenza. Dalla spesa al servizio impeccabile a tavola: la tua unica mansione sarà accogliere gli ospiti.
+                </p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MOBILE LAYOUT: Vertical Timeline + Cards ===== -->
+      <div class="md:hidden">
+        <div class="relative pl-10">
+          <!-- Vertical timeline line -->
+          <div class="timeline-line-v" aria-hidden="true"></div>
+
+          <!-- Step 01 -->
+          <article class="reveal reveal-delay-1 relative mb-12">
+            <!-- Dot (positioned on the vertical line) -->
+            <div class="absolute left-0 top-8 -translate-x-1/2">
+              <div class="timeline-dot" aria-hidden="true"></div>
+            </div>
+            <div class="process-card" style="border-radius: 2px;">
+              <div class="flex items-center gap-4 mb-4">
+                <span class="step-number text-[2.5rem]" aria-hidden="true">01</span>
+                <svg class="step-icon w-5 h-5 text-oro-400/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+              </div>
+              <h3 class="font-sans text-[0.88rem] font-semibold text-zinc-100 tracking-wide mb-3">Scegli l'Ispirazione</h3>
+              <p class="font-sans text-[0.8rem] text-zinc-500 font-light leading-relaxed">
+                Seleziona una delle nostre esperienze gastronomiche di base o lasciati ispirare dalle materie prime d'eccellenza e dalle stagioni.
+              </p>
+            </div>
+          </article>
+
+          <!-- Step 02 -->
+          <article class="reveal reveal-delay-2 relative mb-12">
+            <div class="absolute left-0 top-8 -translate-x-1/2">
+              <div class="timeline-dot" aria-hidden="true"></div>
+            </div>
+            <div class="process-card" style="border-radius: 2px;">
+              <div class="flex items-center gap-4 mb-4">
+                <span class="step-number text-[2.5rem]" aria-hidden="true">02</span>
+                <svg class="step-icon w-5 h-5 text-oro-400/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/>
+                </svg>
+              </div>
+              <h3 class="font-sans text-[0.88rem] font-semibold text-zinc-100 tracking-wide mb-3">Co-progetta con lo Chef</h3>
+              <p class="font-sans text-[0.8rem] text-zinc-500 font-light leading-relaxed">
+                Definisci ogni singolo dettaglio del menu, dalle intolleranze ai desideri più sofisticati, in un colloquio privato e dedicato.
+              </p>
+            </div>
+          </article>
+
+          <!-- Step 03 -->
+          <article class="reveal reveal-delay-3 relative">
+            <div class="absolute left-0 top-8 -translate-x-1/2">
+              <div class="timeline-dot" aria-hidden="true"></div>
+            </div>
+            <div class="process-card" style="border-radius: 2px;">
+              <div class="flex items-center gap-4 mb-4">
+                <span class="step-number text-[2.5rem]" aria-hidden="true">03</span>
+                <svg class="step-icon w-5 h-5 text-oro-400/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8 22h8"/><path d="M12 18v4"/><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/>
+                </svg>
+              </div>
+              <h3 class="font-sans text-[0.88rem] font-semibold text-zinc-100 tracking-wide mb-3">Goditi la Serata</h3>
+              <p class="font-sans text-[0.8rem] text-zinc-500 font-light leading-relaxed">
+                Nessun pensiero, solo l'eccellenza. Dalla spesa al servizio impeccabile a tavola: la tua unica mansione sarà accogliere gli ospiti.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================
+       SEZIONE 3: ESPERIENZE
+       ============================================ -->
+  <section id="esperienze" class="relative py-28 md:py-40 px-6 md:px-12 lg:px-20">
+    <!-- Section decorative line -->
+    <div class="gold-line w-full max-w-7xl mx-auto mb-20 md:mb-28" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="reveal mb-20 md:mb-28 text-right max-w-xl ml-auto">
+        <p class="text-[0.62rem] tracking-ultra-wide uppercase text-oro-400/50 font-sans font-medium mb-5">Le Esperienze</p>
+        <h2 class="font-serif text-[clamp(2rem,4vw,3.2rem)] leading-[1.1] font-light text-zinc-100 mb-6">
+          Menu esclusivi,<br><span class="italic text-oro-400/80">senza compromessi</span>.
+        </h2>
+        <p class="font-sans text-sm text-zinc-500 font-light leading-relaxed">
+          Ogni esperienza è un viaggio sensoriale, curato nei minimi dettagli con ingredienti d'eccellenza.
+        </p>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+
+        <!-- Card 1: Menu Degustazione Mare -->
+        <article class="reveal reveal-delay-1 experience-card bg-fondo-800/30 flex flex-col" id="card-mare" style="border-radius: 2px;">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="img/menu-mare.png"
+                 alt="Menu Degustazione Mare: piatto gourmet con crudo di scampo reale e caviale Osietra su ardesia scura"
+                 class="card-image w-full h-full object-cover"
+                 loading="lazy"
+                 width="600" height="450">
+            <!-- Price Badge -->
+            <div class="absolute top-5 right-5 bg-fondo-950/80 backdrop-blur-sm px-4 py-2" style="border-radius: 1px;">
+              <span class="text-[0.62rem] tracking-ultra-wide uppercase text-oro-400 font-sans font-semibold">Da €180 a persona</span>
+            </div>
+          </div>
+          <div class="p-7 md:p-8 flex flex-col flex-1">
+            <h3 class="font-serif text-2xl font-normal text-zinc-100 mb-4">Menu Degustazione Mare</h3>
+            <p class="font-sans text-[0.8rem] text-zinc-500 font-light leading-relaxed mb-6 flex-1">
+              <span class="text-oro-400/50 text-[0.62rem] tracking-ultra-wide uppercase font-medium block mb-2">Ingredienti Chiave</span>
+              Crudo di scampo reale, caviale Osietra, bottarga di muggine artigianale, zafferano in pistilli.
+            </p>
+            <a href="#co-progettazione" class="text-[0.68rem] tracking-ultra-wide uppercase text-oro-400/60 hover:text-oro-400 font-sans font-medium transition-colors duration-300 flex items-center gap-2">
+              Scopri di più
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 2: Serata Omakase Sushi -->
+        <article class="reveal reveal-delay-2 experience-card bg-fondo-800/30 flex flex-col" id="card-omakase" style="border-radius: 2px;">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="img/menu-omakase.png"
+                 alt="Serata Omakase Sushi: nigiri di tonno rosso Bluefin e Wagyu A5 su banco di legno scuro"
+                 class="card-image w-full h-full object-cover"
+                 loading="lazy"
+                 width="600" height="450">
+            <!-- Price Badge -->
+            <div class="absolute top-5 right-5 bg-fondo-950/80 backdrop-blur-sm px-4 py-2" style="border-radius: 1px;">
+              <span class="text-[0.62rem] tracking-ultra-wide uppercase text-oro-400 font-sans font-semibold">Da €220 a persona</span>
+            </div>
+          </div>
+          <div class="p-7 md:p-8 flex flex-col flex-1">
+            <h3 class="font-serif text-2xl font-normal text-zinc-100 mb-4">Serata Omakase Sushi</h3>
+            <p class="font-sans text-[0.8rem] text-zinc-500 font-light leading-relaxed mb-6 flex-1">
+              <span class="text-oro-400/50 text-[0.62rem] tracking-ultra-wide uppercase font-medium block mb-2">Ingredienti Chiave</span>
+              Tonno rosso Bluefin, Wagyu di grado A5, riso sulmona invecchiato, autentico wasabi in radice.
+            </p>
+            <a href="#co-progettazione" class="text-[0.68rem] tracking-ultra-wide uppercase text-oro-400/60 hover:text-oro-400 font-sans font-medium transition-colors duration-300 flex items-center gap-2">
+              Scopri di più
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 3: Menu della Tradizione Evoluta -->
+        <article class="reveal reveal-delay-3 experience-card bg-fondo-800/30 flex flex-col" id="card-tradizione" style="border-radius: 2px;">
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img src="img/menu-tradizione.png"
+                 alt="Menu della Tradizione Evoluta: guancia di vitello brasata al Barolo con sfoglia tirata a mano e tartufo bianco"
+                 class="card-image w-full h-full object-cover"
+                 loading="lazy"
+                 width="600" height="450">
+            <!-- Price Badge -->
+            <div class="absolute top-5 right-5 bg-fondo-950/80 backdrop-blur-sm px-4 py-2" style="border-radius: 1px;">
+              <span class="text-[0.62rem] tracking-ultra-wide uppercase text-oro-400 font-sans font-semibold">Da €150 a persona</span>
+            </div>
+          </div>
+          <div class="p-7 md:p-8 flex flex-col flex-1">
+            <h3 class="font-serif text-2xl font-normal text-zinc-100 mb-4">Menu della Tradizione Evoluta</h3>
+            <p class="font-sans text-[0.8rem] text-zinc-500 font-light leading-relaxed mb-6 flex-1">
+              <span class="text-oro-400/50 text-[0.62rem] tracking-ultra-wide uppercase font-medium block mb-2">Ingredienti Chiave</span>
+              Tartufo bianco d'Alba (in stagione), guancia di vitello brasata al Barolo DOCG, sfoglia tirata a mano d'oro.
+            </p>
+            <a href="#co-progettazione" class="text-[0.68rem] tracking-ultra-wide uppercase text-oro-400/60 hover:text-oro-400 font-sans font-medium transition-colors duration-300 flex items-center gap-2">
+              Scopri di più
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================
+       SEZIONE 4: FORM DI CO-PROGETTAZIONE
+       ============================================ -->
+  <section id="co-progettazione" class="relative py-28 md:py-40 px-6 md:px-12 lg:px-20 bg-zinc-950">
+    <!-- Section decorative line -->
+    <div class="gold-line w-full max-w-7xl mx-auto mb-20 md:mb-28" aria-hidden="true"></div>
+
+    <div class="max-w-5xl mx-auto">
+      <!-- Section Header -->
+      <div class="reveal text-center mb-16 md:mb-20">
+        <p class="text-[0.62rem] tracking-ultra-wide uppercase text-oro-400/50 font-sans font-medium mb-5">Consulenza Privata</p>
+        <h2 class="font-serif text-[clamp(2.2rem,5vw,3.8rem)] leading-[1.1] font-light text-zinc-100 mb-6">
+          Prenota la tua serata.
+        </h2>
+        <p class="font-sans text-sm text-zinc-400 font-light leading-relaxed max-w-2xl mx-auto">
+          Rispondo personalmente a ogni richiesta, di solito entro 12 ore. Le date vengono prenotate con un anticipo di 2-6 settimane.
+        </p>
+      </div>
+
+        <!-- Monolithic Form Box -->
+        <form id="form-co-progettazione" action="https://formspree.io/f/xrednylw" method="POST" class="reveal reveal-delay-1 bg-zinc-900 border border-zinc-800/40 p-6 md:p-12 rounded-2xl shadow-2xl" onsubmit="handleSubmit(event)" novalidate>
+          
+          <!-- Hidden field to track form type (tab selection) -->
+          <input type="hidden" id="form-type" name="tipo_richiesta" value="prenota">
+
+        <!-- Two Tabs Selector -->
+        <div class="grid grid-cols-2 gap-4 mb-10">
+          <button type="button" id="tab-prenota" class="py-4 px-6 text-center font-sans text-[0.7rem] tracking-ultra-wide uppercase font-semibold transition-all duration-300 rounded bg-amber-500 text-zinc-950 border border-amber-500 w-full cursor-pointer">
+            PRENOTA UNA SERATA
+          </button>
+          <button type="button" id="tab-regala" class="py-4 px-6 text-center font-sans text-[0.7rem] tracking-ultra-wide uppercase font-semibold transition-all duration-300 rounded bg-transparent text-zinc-400 border border-zinc-800 hover:border-zinc-700 hover:text-zinc-300 w-full cursor-pointer">
+            REGALA UNA SERATA
+          </button>
+        </div>
+
+        <!-- Field Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <!-- Campo 1: IL TUO NOME -->
+          <div class="flex flex-col">
+            <label for="nome" class="form-label">IL TUO NOME</label>
+            <input type="text" id="nome" name="nome" required autocomplete="name" class="form-input" placeholder="Nome e cognome">
+          </div>
+
+          <!-- Campo 2: E-MAIL -->
+          <div class="flex flex-col">
+            <label for="email" class="form-label">E-MAIL</label>
+            <input type="email" id="email" name="email" required autocomplete="email" class="form-input" placeholder="esempio@dominio.com">
+          </div>
+
+          <!-- Campo 3: TELEFONO -->
+          <div class="flex flex-col">
+            <label for="telefono" class="form-label">TELEFONO</label>
+            <input type="tel" id="telefono" name="telefono" autocomplete="tel" class="form-input" placeholder="+39 333 1234567">
+          </div>
+
+          <!-- Campo 4: DATA PREFERITA -->
+          <div id="container-data" class="flex flex-col">
+            <label for="data" class="form-label">DATA PREFERITA</label>
+            <input type="date" id="data" name="data" required class="form-input" style="color-scheme: dark;">
+          </div>
+
+          <!-- Campo 5: NUMERO DI OSPITI -->
+          <div class="flex flex-col">
+            <label for="ospiti" class="form-label">NUMERO DI OSPITI</label>
+            <select id="ospiti" name="ospiti" required class="form-input cursor-pointer" style="color-scheme: dark;">
+              <option value="" disabled selected>Seleziona ospiti...</option>
+              <option value="2 ospiti">2 ospiti</option>
+              <option value="3 ospiti">3 ospiti</option>
+              <option value="4 ospiti">4 ospiti</option>
+              <option value="5 ospiti">5 ospiti</option>
+              <option value="6 ospiti">6 ospiti</option>
+              <option value="7 ospiti">7 ospiti</option>
+              <option value="8 ospiti">8 ospiti</option>
+              <option value="9-12 ospiti">9-12 ospiti</option>
+              <option value="13-18 ospiti">13-18 ospiti</option>
+              <option value="Evento privato su larga scala (18+)">Evento privato su larga scala (18+)</option>
+            </select>
+          </div>
+
+          <!-- Campo 6: OCCASIONE -->
+          <div class="flex flex-col">
+            <label for="occasione" class="form-label">OCCASIONE</label>
+            <select id="occasione" name="occasione" required class="form-input cursor-pointer" style="color-scheme: dark;">
+              <option value="" disabled selected>Seleziona...</option>
+              <option value="Ricorrenza / Anniversario">Ricorrenza / Anniversario</option>
+              <option value="Cena aziendale">Cena aziendale</option>
+              <option value="Serata conviviale">Serata conviviale</option>
+              <option value="Altro">Altro</option>
+            </select>
+            <input type="text" id="occasione_altro" name="occasione_altro" class="form-input mt-3 hidden" placeholder="Specificare l'occasione o dettaglio...">
+          </div>
+        </div>
+
+        <!-- Section 4: ISPIRAZIONE DI PARTENZA (Visual Radio Buttons) -->
+        <div class="flex flex-col mb-8">
+          <span class="form-label">ISPIRAZIONE DI PARTENZA</span>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-2">
+            <!-- Option 1 -->
+            <div class="relative">
+              <input type="radio" id="menu-mare" name="menu_scelto" value="Menu Degustazione Mare" checked class="menu-radio-input sr-only">
+              <label for="menu-mare" class="menu-radio-label block p-5 bg-zinc-950 border border-zinc-800/40 rounded-lg text-center cursor-pointer transition-all duration-300 hover:border-zinc-700">
+                <span class="menu-radio-tag block text-[0.6rem] font-sans tracking-ultra-wide uppercase text-zinc-500 transition-colors duration-300">Menu Degustazione</span>
+                <span class="menu-radio-title block text-base font-serif text-zinc-300 mt-1 transition-colors duration-300">Mare</span>
+              </label>
+            </div>
+            <!-- Option 2 -->
+            <div class="relative">
+              <input type="radio" id="menu-omakase" name="menu_scelto" value="Serata Omakase Sushi" class="menu-radio-input sr-only">
+              <label for="menu-omakase" class="menu-radio-label block p-5 bg-zinc-950 border border-zinc-800/40 rounded-lg text-center cursor-pointer transition-all duration-300 hover:border-zinc-700">
+                <span class="menu-radio-tag block text-[0.6rem] font-sans tracking-ultra-wide uppercase text-zinc-500 transition-colors duration-300">Cena Esclusiva</span>
+                <span class="menu-radio-title block text-base font-serif text-zinc-300 mt-1 transition-colors duration-300">Omakase Sushi</span>
+              </label>
+            </div>
+            <!-- Option 3 -->
+            <div class="relative">
+              <input type="radio" id="menu-tradizione" name="menu_scelto" value="Tradizione Evoluta" class="menu-radio-input sr-only">
+              <label for="menu-tradizione" class="menu-radio-label block p-5 bg-zinc-950 border border-zinc-800/40 rounded-lg text-center cursor-pointer transition-all duration-300 hover:border-zinc-700">
+                <span class="menu-radio-tag block text-[0.6rem] font-sans tracking-ultra-wide uppercase text-zinc-500 transition-colors duration-300">Cucina</span>
+                <span class="menu-radio-title block text-base font-serif text-zinc-300 mt-1 transition-colors duration-300">Tradizione Evoluta</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 5: Conditional Fields for Tab 2 "REGALA UNA SERATA" -->
+        <div id="container-regalo" class="hidden transition-all duration-500 opacity-0 transform translate-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <!-- Campo A: NOME DEL BENEFICIARIO -->
+            <div class="flex flex-col">
+              <label for="nome_beneficiario" class="form-label">NOME DEL BENEFICIARIO</label>
+              <input type="text" id="nome_beneficiario" name="nome_beneficiario" class="form-input" placeholder="Chi riceverà questo regalo speciale?">
+            </div>
+            <!-- Placeholder for grid alignment -->
+            <div class="hidden md:block" aria-hidden="true"></div>
+            <!-- Campo B: DEDICA PERSONALIZZATA -->
+            <div class="flex flex-col md:col-span-3">
+              <label for="dedica" class="form-label">DEDICA PERSONALIZZATA</label>
+              <textarea id="dedica" name="dedica" rows="3" class="form-input form-textarea" placeholder="Scrivi qui il messaggio che accompagnerà il biglietto regalo..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 6: Final Textareas -->
+        <!-- NOTE DIETETICHE E ALLERGIE -->
+        <div class="flex flex-col mb-6">
+          <label for="note_dietetiche" class="form-label">NOTE DIETETICHE E ALLERGIE</label>
+          <textarea id="note_dietetiche" name="note_dietetiche" rows="3" class="form-input form-textarea" placeholder="Ci sono allergie, intolleranze o preferenze di cui dovrei essere a conoscenza?"></textarea>
+        </div>
+
+        <!-- QUALUNQUE ALTRA COSA? -->
+        <div class="flex flex-col mb-10">
+          <label for="note_libere" class="form-label">QUALUNQUE ALTRA COSA?</label>
+          <textarea id="note_libere" name="note_libere" rows="4" class="form-input form-textarea" placeholder="Raccontami della serata. Più informazioni ho, meglio posso organizzare..."></textarea>
+        </div>
+
+        <!-- Section 7: Form Footer (Submit + Assurance) -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6 pt-8 border-t border-zinc-800/60">
+          <div>
+            <button type="submit" id="btn-invia" class="cta-primary inline-flex items-center gap-3 px-10 py-4 bg-oro-400 text-zinc-950 font-sans text-[0.72rem] tracking-ultra-wide uppercase font-semibold justify-center transition-all duration-300 w-full md:w-auto cursor-pointer" style="border-radius: 1px;">
+              INVIA RICHIESTA
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M7 7h10v10"/></svg>
+            </button>
+          </div>
+          <div class="flex items-center gap-3 text-zinc-500">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-oro-400/60"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            <span class="text-[0.72rem] tracking-wide font-sans font-light text-zinc-400 text-center md:text-left">Nessun impegno ancora, prima verificherò la mia disponibilità.</span>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="relative py-16 px-6 md:px-12 lg:px-20 border-t border-zinc-900">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <span class="font-serif text-lg text-oro-400/50 font-semibold">CD</span>
+        <span class="text-[0.58rem] tracking-ultra-wide uppercase text-zinc-600 font-sans">Chef a Domicilio</span>
+      </div>
+      <p class="text-[0.68rem] text-zinc-700 font-light font-sans">
+        &copy; 2026 Chef a Domicilio. Tutti i diritti riservati.
+      </p>
+    </div>
+  </footer>
+
+
+  <!-- ============================================
+       SCRIPTS
+       ============================================ -->
+  <script>
+    // === Scroll Reveal (Intersection Observer) ===
+    document.addEventListener('DOMContentLoaded', () => {
+      const observerOptions = {
+        root: null,
+        rootMargin: '0px 0px -60px 0px',
+        threshold: 0.1,
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.reveal').forEach((el) => {
+        observer.observe(el);
+      });
+    });
+
+    // === Navbar Background on Scroll ===
+    const navbar = document.getElementById('navbar');
+    let lastScrollY = 0;
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      if (scrollY > 80) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+      lastScrollY = scrollY;
+    }, { passive: true });
+
+    // === Tab Switching Logic ===
+    const tabPrenota = document.getElementById('tab-prenota');
+    const tabRegala = document.getElementById('tab-regala');
+    const containerData = document.getElementById('container-data');
+    const containerRegalo = document.getElementById('container-regalo');
+    const inputData = document.getElementById('data');
+    const inputBeneficiario = document.getElementById('nome_beneficiario');
+    const formType = document.getElementById('form-type');
+
+    function selectTab(type) {
+      if (type === 'prenota') {
+        // Active prenota
+        tabPrenota.className = 'py-4 px-6 text-center font-sans text-[0.7rem] tracking-ultra-wide uppercase font-semibold transition-all duration-300 rounded bg-amber-500 text-zinc-950 border border-amber-500 w-full cursor-pointer';
+        tabRegala.className = 'py-4 px-6 text-center font-sans text-[0.7rem] tracking-ultra-wide uppercase font-semibold transition-all duration-300 rounded bg-transparent text-zinc-400 border border-zinc-800 hover:border-zinc-700 hover:text-zinc-300 w-full cursor-pointer';
+        
+        // Show data, hide gift fields
+        containerData.style.display = 'flex';
+        inputData.required = true;
+        
+        containerRegalo.classList.add('hidden');
+        containerRegalo.classList.remove('opacity-100', 'translate-y-0');
+        containerRegalo.classList.add('opacity-0', 'translate-y-4');
+        inputBeneficiario.required = false;
+        
+        formType.value = 'prenota';
+      } else {
+        // Active regala
+        tabRegala.className = 'py-4 px-6 text-center font-sans text-[0.7rem] tracking-ultra-wide uppercase font-semibold transition-all duration-300 rounded bg-amber-500 text-zinc-950 border border-amber-500 w-full cursor-pointer';
+        tabPrenota.className = 'py-4 px-6 text-center font-sans text-[0.7rem] tracking-ultra-wide uppercase font-semibold transition-all duration-300 rounded bg-transparent text-zinc-400 border border-zinc-800 hover:border-zinc-700 hover:text-zinc-300 w-full cursor-pointer';
+        
+        // Hide data, show gift fields
+        containerData.style.display = 'none';
+        inputData.required = false;
+        
+        containerRegalo.classList.remove('hidden');
+        // Trigger transition
+        setTimeout(() => {
+          containerRegalo.classList.remove('opacity-0', 'translate-y-4');
+          containerRegalo.classList.add('opacity-100', 'translate-y-0');
+        }, 10);
+        inputBeneficiario.required = true;
+        
+        formType.value = 'regala';
+      }
+    }
+
+    tabPrenota.addEventListener('click', () => selectTab('prenota'));
+    tabRegala.addEventListener('click', () => selectTab('regala'));
+
+    // === Occasione Altro Field Handler ===
+    const selectOccasione = document.getElementById('occasione');
+    const inputOccasioneAltro = document.getElementById('occasione_altro');
+
+    selectOccasione.addEventListener('change', () => {
+      if (selectOccasione.value === 'Altro') {
+        inputOccasioneAltro.classList.remove('hidden');
+        inputOccasioneAltro.required = true;
+      } else {
+        inputOccasioneAltro.classList.add('hidden');
+        inputOccasioneAltro.required = false;
+        inputOccasioneAltro.value = '';
+      }
+    });
+
+    // === Form Submit Handler ===
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = form.querySelector('#btn-invia');
+      const originalText = btn.innerHTML;
+
+      // Validate required fields
+      let isValid = true;
+      form.querySelectorAll('[required]').forEach((field) => {
+        // check if parent element is hidden
+        let isHidden = false;
+        let current = field;
+        while (current && current !== form) {
+          if (current.classList.contains('hidden') || window.getComputedStyle(current).display === 'none') {
+            isHidden = true;
+            break;
+          }
+          current = current.parentElement;
+        }
+        
+        // If field is visible and empty
+        if (!isHidden && (!field.value || field.value.trim() === '')) {
+          isValid = false;
+          field.style.borderColor = '#ef4444';
+          field.style.boxShadow = '0 0 10px rgba(239, 68, 68, 0.2)';
+          
+          field.addEventListener('input', function handler() {
+            field.style.borderColor = '';
+            field.style.boxShadow = '';
+            field.removeEventListener('input', handler);
+          }, { once: true });
+        }
+
+        // Validate email format if field is visible and not empty
+        if (!isHidden && field.type === 'email' && field.value.trim() !== '') {
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(field.value.trim())) {
+            isValid = false;
+            field.style.borderColor = '#ef4444';
+            field.style.boxShadow = '0 0 10px rgba(239, 68, 68, 0.2)';
+            
+            field.addEventListener('input', function handler() {
+              field.style.borderColor = '';
+              field.style.boxShadow = '';
+              field.removeEventListener('input', handler);
+            }, { once: true });
+          }
+        }
+      });
+
+      if (!isValid) return;
+
+      // Success animation
+      btn.innerHTML = `
+        <svg class="animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>
+        Invio in corso...
+      `;
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+
+        // Submit via fetch to Formspree
+        fetch(form.action, {
+          method: form.method,
+          body: new FormData(form),
+          headers: {
+            'Accept': 'application/json'
+          }
+        })
+        .then(response => {
+          if (response.ok) {
+            btn.innerHTML = `
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              Richiesta Inviata
+            `;
+            btn.style.opacity = '1';
+            btn.style.backgroundColor = '#22c55e';
+  
+            setTimeout(() => {
+              btn.innerHTML = originalText;
+              btn.disabled = false;
+              btn.style.backgroundColor = '';
+              form.reset();
+              
+              // Hide and reset 'Altro' occasion input field
+              inputOccasioneAltro.classList.add('hidden');
+              inputOccasioneAltro.required = false;
+              
+              selectTab('prenota');
+            }, 3000);
+          } else {
+            response.json().then(data => {
+              alert(data.error || 'Si è verificato un errore durante l\'invio. Riprova più tardi.');
+              btn.innerHTML = originalText;
+              btn.disabled = false;
+              btn.style.opacity = '1';
+              btn.style.backgroundColor = '';
+            });
+          }
+        })
+        .catch(error => {
+          alert('Si è verificato un errore di connessione. Controlla la tua rete e riprova.');
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+          btn.style.opacity = '1';
+          btn.style.backgroundColor = '';
+        });
+    }
+  </script>
+
+</body>
+</html>
